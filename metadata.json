@@ -1,0 +1,6 @@
+{
+  "name": "ResolveDesk",
+  "description": "Formal complaint intake, live case tracking, and operations triage dashboard with SLA monitoring.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

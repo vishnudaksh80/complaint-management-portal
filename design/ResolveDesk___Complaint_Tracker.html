@@ -1,0 +1,858 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ResolveDesk — Complaint Tracker</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b7d9b0b080b62610===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#780026',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9F1239',
+        'light-on-primary-container': '#FFADB6',
+        'light-secondary': '#006A63',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#99EFE5',
+        'light-on-secondary-container': '#004D47',
+        'light-tertiary': '#004231',
+        'light-on-tertiary': '#FFFFFF',
+        'light-warning': '#9A5B00',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFECD1',
+        'light-on-warning-container': '#5C3400',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F9',
+        'light-on-background': '#1B1C1C',
+        'light-surface': '#FBF9F9',
+        'light-surface-dim': '#DBDADA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F3',
+        'light-surface-container': '#EFEDED',
+        'light-surface-container-high': '#E9E8E8',
+        'light-surface-container-highest': '#E4E2E2',
+        'light-on-surface': '#1B1C1C',
+        'light-surface-variant': '#FDDADC',
+        'light-on-surface-variant': '#594143',
+        'light-outline': '#8C7072',
+        'light-outline-variant': '#E0BEC1',
+        'light-inverse-surface': '#303031',
+        'light-inverse-on-surface': '#F2F0F0',
+        'light-inverse-primary': '#FFB2BA',
+        'dark-primary': '#FFB2BA',
+        'dark-on-primary': '#670020',
+        'dark-primary-container': '#9F1239',
+        'dark-on-primary-container': '#FFADB6',
+        'dark-secondary': '#80D5CB',
+        'dark-on-secondary': '#003733',
+        'dark-secondary-container': '#007068',
+        'dark-on-secondary-container': '#9AF0E5',
+        'dark-tertiary': '#8BD5B8',
+        'dark-on-tertiary': '#003829',
+        'dark-warning': '#F5B864',
+        'dark-on-warning': '#452600',
+        'dark-warning-container': '#643A00',
+        'dark-on-warning-container': '#FFECD1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131314',
+        'dark-on-background': '#E4E2E2',
+        'dark-surface': '#131314',
+        'dark-surface-dim': '#131314',
+        'dark-surface-bright': '#393939',
+        'dark-surface-container-lowest': '#0D0E0F',
+        'dark-surface-container-low': '#1B1C1C',
+        'dark-surface-container': '#1F2020',
+        'dark-surface-container-high': '#292A2A',
+        'dark-surface-container-highest': '#343535',
+        'dark-on-surface': '#E4E2E2',
+        'dark-surface-variant': '#594143',
+        'dark-on-surface-variant': '#E0BEC1',
+        'dark-outline': '#A8898C',
+        'dark-outline-variant': '#594143',
+        'dark-inverse-surface': '#E4E2E2',
+        'dark-inverse-on-surface': '#303031',
+        'dark-inverse-primary': '#B32446',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"DM Sans"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"Hanken Grotesk"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"DM Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'drawer-enter': '240ms',
+        'drawer-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'drawer-enter': '0ms',
+        'drawer-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'drawer-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:wght@500;600;700&amp;family=Hanken+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-light-surface">
+
+    <!-- Top App Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-5xl mx-auto px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-xl flex-wrap">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-headline-md text-light-on-surface leading-tight" data-design-text-token="headline-md">ResolveDesk</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Complaint Portal</span>
+            </div>
+          </div>
+
+          <nav aria-label="Portal sections" class="flex items-center gap-gutter-xs">
+            <a href="../complaint-tracker/ComplaintTracker.html" aria-current="page" class="px-gutter-md py-1.5 rounded bg-light-surface-variant text-light-on-surface-variant font-label text-label-sm">
+              <span data-design-text-token="label-sm">Tracker</span>
+            </a>
+            <a href="../submit-complaint/SubmitComplaint.html" class="px-gutter-md py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Submit complaint</span>
+            </a>
+            <a href="../admin-triage/AdminTriage.html" class="px-gutter-md py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Admin triage</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-md flex-wrap">
+          <!-- Perspective Switcher (tabs-with-icon) -->
+          <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+            <div role="tablist" aria-label="Portal perspective" class="inline-flex items-center p-1 rounded bg-light-surface-container border border-light-outline-variant gap-1">
+              <button role="tab" id="role-user" type="button" aria-selected="true" tabindex="0" class="role-tab inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded-sm bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm border border-light-outline-variant transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">person</span>
+                <span data-design-text-token="label-sm">My complaints</span>
+              </button>
+              <button role="tab" id="role-staff" type="button" aria-selected="false" tabindex="-1" class="role-tab inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm border border-transparent transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">support_agent</span>
+                <span data-design-text-token="label-sm">Staff triage</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Primary CTA (button-with-icon) -->
+          <button id="open-new-modal-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:opacity-90">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">File a complaint</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Queue Container -->
+    <main class="flex-1 w-full max-w-5xl mx-auto px-gutter-xl py-section flex flex-col gap-gutter-xl">
+
+      <!-- Page Heading & Summary Strip -->
+      <section class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs max-w-prose">
+          <h1 id="page-heading" class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Track your complaints</h1>
+          <p id="page-subheading" class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Follow live resolution progress, review staff updates, or submit a new case.
+          </p>
+        </div>
+
+        <div id="summary-strip" class="flex items-center gap-gutter-lg px-gutter-lg py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant shrink-0">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" id="stat-active" data-design-text-token="mono-sm">3</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Active</span>
+          </div>
+          <span class="text-light-outline-variant" aria-hidden="true">|</span>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-light-error tabular-nums" id="stat-escalated" data-design-text-token="mono-sm">1</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Escalated</span>
+          </div>
+          <span class="text-light-outline-variant" aria-hidden="true">|</span>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-light-secondary tabular-nums" id="stat-resolved" data-design-text-token="mono-sm">2</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Resolved</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filter Tabs + Search Row -->
+      <section class="flex flex-col gap-gutter-lg">
+        <!-- Horizontal Status Tabs -->
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+          <div role="tablist" aria-label="Complaint status filters" class="flex items-center gap-gutter-xs border-b border-light-outline-variant overflow-x-auto">
+            <button role="tab" data-status-filter="all" aria-selected="true" tabindex="0" class="status-tab inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm border-b-2 border-light-primary text-light-primary font-label text-label-lg transition-colors duration-state-change whitespace-nowrap">
+              <span data-design-text-token="label-lg">All cases</span>
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-light-surface-container-high text-light-on-surface font-mono text-mono-sm tabular-nums" id="count-all">6</span>
+            </button>
+            <button role="tab" data-status-filter="Open" aria-selected="false" tabindex="-1" class="status-tab inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change whitespace-nowrap">
+              <span data-design-text-token="label-lg">Open</span>
+              <span class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-mono text-mono-sm tabular-nums" id="count-open">1</span>
+            </button>
+            <button role="tab" data-status-filter="In progress" aria-selected="false" tabindex="-1" class="status-tab inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change whitespace-nowrap">
+              <span data-design-text-token="label-lg">In progress</span>
+              <span class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-mono text-mono-sm tabular-nums" id="count-progress">2</span>
+            </button>
+            <button role="tab" data-status-filter="Escalated" aria-selected="false" tabindex="-1" class="status-tab inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change whitespace-nowrap">
+              <span data-design-text-token="label-lg">Escalated</span>
+              <span class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-mono text-mono-sm tabular-nums" id="count-escalated">1</span>
+            </button>
+            <button role="tab" data-status-filter="Resolved" aria-selected="false" tabindex="-1" class="status-tab inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change whitespace-nowrap">
+              <span data-design-text-token="label-lg">Resolved</span>
+              <span class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-mono text-mono-sm tabular-nums" id="count-resolved">2</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Search & Category Filter -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center">
+          <div class="md:col-span-8">
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="block w-full">
+              <span class="sr-only">Search complaints</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none">search</span>
+                <input id="search-input" type="search" placeholder="Search by Case ID, subject, or order number..." class="w-full pl-9 pr-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              </div>
+            </label>
+          </div>
+
+          <div class="md:col-span-4">
+            <label class="block w-full">
+              <span class="sr-only">Filter by category</span>
+              <select id="category-select" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+                <option value="all">All categories</option>
+                <option value="Delivery &amp; Fulfillment">Delivery &amp; Fulfillment</option>
+                <option value="Billing &amp; Refunds">Billing &amp; Refunds</option>
+                <option value="Product Quality">Product Quality</option>
+                <option value="Account &amp; Access">Account &amp; Access</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Complaint Queue List -->
+      <section aria-label="Complaint list" class="flex flex-col gap-gutter-md">
+        <div id="complaint-list" class="flex flex-col gap-gutter-sm">
+          <!-- Rendered dynamically by JS, with initial items seeded immediately -->
+        </div>
+
+        <!-- Empty State (hidden when items exist) -->
+        <div id="empty-state" class="hidden p-section rounded-md bg-light-surface-container-low border border-light-outline-variant text-center flex flex-col items-center gap-gutter-md">
+          <span class="material-symbols-outlined text-[32px] text-light-on-surface-variant" aria-hidden="true">inbox</span>
+          <div class="flex flex-col gap-gutter-xs max-w-md">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">No complaints match this filter</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Try clearing your search or status filter, or file a new complaint if you need help.</p>
+          </div>
+          <button id="clear-filters-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container">
+            <span data-design-text-token="label-lg">Clear filters</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Slide-Over Case Detail Drawer -->
+    <div id="detail-backdrop" class="hidden fixed inset-0 z-40 bg-light-inverse-surface/40 flex justify-end">
+      <aside id="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" class="w-full max-w-xl bg-light-surface-container-lowest border-l border-light-outline-variant min-h-screen flex flex-col overflow-y-auto shadow-xl">
+        <div class="px-gutter-xl py-gutter-lg border-b border-light-outline-variant flex items-start justify-between gap-gutter-md sticky top-0 bg-light-surface-container-lowest z-10">
+          <div class="flex flex-col gap-1 min-w-0">
+            <div class="flex items-center gap-gutter-sm flex-wrap">
+              <span id="drawer-case-id" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">#RD-2048</span>
+              <span id="drawer-status-pill" class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label text-label-sm">In progress</span>
+            </div>
+            <h2 id="drawer-title" class="font-headline text-headline-md text-light-on-surface text-balance" data-design-text-token="headline-md">Case title</h2>
+          </div>
+
+          <button id="close-drawer-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close case details" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant transition-colors duration-state-change hover:bg-light-surface-container-low hover:text-light-on-surface shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="p-gutter-xl flex-1 flex flex-col gap-gutter-xl">
+          <!-- Case Metadata Grid -->
+          <div class="grid grid-cols-2 gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container-low border border-light-outline-variant">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Category</span>
+              <span id="drawer-category" class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Delivery &amp; Fulfillment</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Assigned team</span>
+              <span id="drawer-team" class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Fulfillment Ops</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Reference</span>
+              <span id="drawer-reference" class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">ORD-88412</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Target resolution</span>
+              <span id="drawer-sla" class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">Dec 8, 2026</span>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Complaint summary</h3>
+            <p id="drawer-description" class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md"></p>
+          </div>
+
+          <!-- Timeline -->
+          <div class="flex flex-col gap-gutter-md">
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Case timeline</h3>
+            <ol id="drawer-timeline" class="flex flex-col gap-gutter-md border-l border-light-outline-variant pl-gutter-lg ml-2">
+              <!-- Populated by JS -->
+            </ol>
+          </div>
+
+          <!-- Post Update Form -->
+          <form id="reply-form" class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Add a follow-up note</span>
+              <textarea id="reply-input" rows="3" required placeholder="Write an update or question for this case..." class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"></textarea>
+            </label>
+            <div class="flex items-center justify-between gap-gutter-md pt-1 flex-wrap">
+              <button id="drawer-status-action-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Mark resolved</span>
+              </button>
+              <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Post update</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </aside>
+    </div>
+
+    <!-- File a Complaint Modal -->
+    <div id="new-modal-backdrop" class="hidden fixed inset-0 z-50 bg-light-inverse-surface/40 flex items-center justify-center p-gutter-lg">
+      <div role="dialog" aria-modal="true" aria-labelledby="modal-title" class="w-full max-w-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-xl overflow-hidden">
+        <div class="px-gutter-xl py-gutter-lg border-b border-light-outline-variant flex items-center justify-between gap-gutter-md">
+          <h2 id="modal-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">File a new complaint</h2>
+          <button id="close-modal-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close modal" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <form id="new-complaint-form" class="p-gutter-xl flex flex-col gap-gutter-lg">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Complaint subject</span>
+            <input id="new-subject" type="text" required placeholder="e.g. Duplicate charge on monthly invoice" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </label>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Category</span>
+              <select id="new-category" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+                <option value="Delivery &amp; Fulfillment">Delivery &amp; Fulfillment</option>
+                <option value="Billing &amp; Refunds">Billing &amp; Refunds</option>
+                <option value="Product Quality">Product Quality</option>
+                <option value="Account &amp; Access">Account &amp; Access</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Order or reference ID</span>
+              <input id="new-reference" type="text" placeholder="e.g. ORD-90214" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-mono text-mono-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">What happened?</span>
+            <textarea id="new-description" rows="4" required placeholder="Include dates, amounts, or steps you already tried so our team can resolve this quickly." class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"></textarea>
+          </label>
+
+          <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+            <button id="cancel-modal-btn" type="button" class="px-gutter-lg py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-lg">Cancel</span>
+            </button>
+            <button type="submit" class="px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+              <span data-design-text-token="label-lg">Submit complaint</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'resolvedesk_complaints_v1';
+
+      const defaultComplaints = [
+        {
+          id: 'RD-2048',
+          subject: 'Damaged glass carafe in order #88412',
+          category: 'Delivery & Fulfillment',
+          status: 'In progress',
+          team: 'Fulfillment Ops',
+          reference: 'ORD-88412',
+          sla: 'Dec 8, 2026',
+          updatedAt: 'Dec 7, 2026 · 14:20',
+          unread: true,
+          reporter: 'Maya Lin',
+          description: 'The outer shipping box arrived crushed on one corner and the inner carafe was cracked upon unboxing. Photos were attached at intake.',
+          timeline: [
+            { author: 'Maya Lin (You)', role: 'Requester', time: 'Dec 6, 2026 · 09:15', text: 'Submitted complaint with packaging photos.' },
+            { author: 'Devon Patel', role: 'Fulfillment Ops', time: 'Dec 7, 2026 · 14:20', text: 'Verified damage photos and queued a replacement unit from our regional warehouse.' }
+          ]
+        },
+        {
+          id: 'RD-2045',
+          subject: 'Duplicate subscription charge on November statement',
+          category: 'Billing & Refunds',
+          status: 'Escalated',
+          team: 'Billing Specialists',
+          reference: 'INV-44901',
+          sla: 'Dec 7, 2026',
+          updatedAt: 'Dec 7, 2026 · 11:05',
+          unread: true,
+          reporter: 'Maya Lin',
+          description: 'My corporate card was billed twice ($48.00 each) within ten minutes on November 29. Only one active plan is listed under my account.',
+          timeline: [
+            { author: 'Maya Lin (You)', role: 'Requester', time: 'Dec 4, 2026 · 16:40', text: 'Flagged duplicate charge INV-44901.' },
+            { author: 'Hannah Brooks', role: 'Support Lead', time: 'Dec 7, 2026 · 11:05', text: 'Escalated to payment processor reconciliation for immediate refund release.' }
+          ]
+        },
+        {
+          id: 'RD-2041',
+          subject: 'Two-factor recovery code not arriving by SMS',
+          category: 'Account & Access',
+          status: 'Open',
+          team: 'Identity & Security',
+          reference: 'ACC-19034',
+          sla: 'Dec 9, 2026',
+          updatedAt: 'Dec 7, 2026 · 08:50',
+          unread: false,
+          reporter: 'Maya Lin',
+          description: 'Switched mobile carriers yesterday and SMS verification codes are timing out before delivery.',
+          timeline: [
+            { author: 'Maya Lin (You)', role: 'Requester', time: 'Dec 7, 2026 · 08:50', text: 'Requested backup authenticator reset.' }
+          ]
+        },
+        {
+          id: 'RD-2039',
+          subject: 'Missing mounting bracket in hardware kit',
+          category: 'Product Quality',
+          status: 'In progress',
+          team: 'Hardware Support',
+          reference: 'ORD-87105',
+          sla: 'Dec 10, 2026',
+          updatedAt: 'Dec 6, 2026 · 17:12',
+          unread: false,
+          reporter: 'Jordan Reyes',
+          description: 'Package included four screws but was missing the wall-mount bracket required for installation.',
+          timeline: [
+            { author: 'Jordan Reyes', role: 'Requester', time: 'Dec 5, 2026 · 13:10', text: 'Reported missing bracket from sealed box.' },
+            { author: 'Samira Haddad', role: 'Hardware Support', time: 'Dec 6, 2026 · 17:12', text: 'Express-shipped spare bracket; tracking number #1Z999AA101.' }
+          ]
+        },
+        {
+          id: 'RD-2032',
+          subject: 'Late-night delivery left outside main gate',
+          category: 'Delivery & Fulfillment',
+          status: 'Resolved',
+          team: 'Courier Relations',
+          reference: 'ORD-85920',
+          sla: 'Dec 4, 2026',
+          updatedAt: 'Dec 4, 2026 · 15:30',
+          unread: false,
+          reporter: 'Maya Lin',
+          description: 'Courier left signature-required parcel outside the street gate instead of contacting the front desk.',
+          timeline: [
+            { author: 'Maya Lin (You)', role: 'Requester', time: 'Dec 2, 2026 · 10:00', text: 'Reported delivery instruction miss.' },
+            { author: 'Devon Patel', role: 'Courier Relations', time: 'Dec 4, 2026 · 15:30', text: 'Confirmed parcel recovered intact and issued $15 delivery credit.' }
+          ]
+        },
+        {
+          id: 'RD-2027',
+          subject: 'Invoice tax ID missing on October receipt',
+          category: 'Billing & Refunds',
+          status: 'Resolved',
+          team: 'Billing Specialists',
+          reference: 'INV-42188',
+          sla: 'Dec 1, 2026',
+          updatedAt: 'Dec 1, 2026 · 09:45',
+          unread: false,
+          reporter: 'Maya Lin',
+          description: 'Need updated PDF receipt with our company VAT number for Q4 expense filing.',
+          timeline: [
+            { author: 'Maya Lin (You)', role: 'Requester', time: 'Nov 30, 2026 · 14:15', text: 'Requested corrected VAT invoice.' },
+            { author: 'Hannah Brooks', role: 'Billing Specialists', time: 'Dec 1, 2026 · 09:45', text: 'Reissued invoice INV-42188 with updated tax ID.' }
+          ]
+        }
+      ];
+
+      let complaints = defaultComplaints;
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) complaints = parsed;
+        }
+      } catch (e) {}
+
+      let state = {
+        role: 'user',
+        statusFilter: 'all',
+        search: '',
+        category: 'all',
+        activeCaseId: null
+      };
+
+      function persist() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(complaints));
+        } catch (e) {}
+      }
+
+      function statusPillClasses(status) {
+        if (status === 'Resolved') return 'bg-light-secondary-container text-light-on-secondary-container';
+        if (status === 'Escalated') return 'bg-light-error-container text-light-on-error-container';
+        if (status === 'In progress') return 'bg-light-warning-container text-light-on-warning-container';
+        return 'bg-light-surface-variant text-light-on-surface-variant';
+      }
+
+      function getRoleComplaints() {
+        if (state.role === 'staff') return complaints;
+        return complaints.filter(c => c.reporter === 'Maya Lin');
+      }
+
+      function getFilteredComplaints() {
+        const base = getRoleComplaints();
+        const q = state.search.trim().toLowerCase();
+        return base.filter(c => {
+          if (state.statusFilter !== 'all' && c.status !== state.statusFilter) return false;
+          if (state.category !== 'all' && c.category !== state.category) return false;
+          if (q) {
+            const hay = `${c.id} ${c.subject} ${c.reference} ${c.category}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderCounts() {
+        const base = getRoleComplaints();
+        const counts = {
+          all: base.length,
+          open: base.filter(c => c.status === 'Open').length,
+          progress: base.filter(c => c.status === 'In progress').length,
+          escalated: base.filter(c => c.status === 'Escalated').length,
+          resolved: base.filter(c => c.status === 'Resolved').length
+        };
+
+        document.getElementById('count-all').textContent = counts.all;
+        document.getElementById('count-open').textContent = counts.open;
+        document.getElementById('count-progress').textContent = counts.progress;
+        document.getElementById('count-escalated').textContent = counts.escalated;
+        document.getElementById('count-resolved').textContent = counts.resolved;
+
+        document.getElementById('stat-active').textContent = counts.open + counts.progress;
+        document.getElementById('stat-escalated').textContent = counts.escalated;
+        document.getElementById('stat-resolved').textContent = counts.resolved;
+      }
+
+      function renderList() {
+        renderCounts();
+        const listEl = document.getElementById('complaint-list');
+        const emptyEl = document.getElementById('empty-state');
+        const items = getFilteredComplaints();
+
+        if (items.length === 0) {
+          listEl.innerHTML = '';
+          emptyEl.classList.remove('hidden');
+          return;
+        }
+
+        emptyEl.classList.add('hidden');
+        listEl.innerHTML = items.map(item => `
+          <div
+            role="button"
+            tabindex="0"
+            data-case-id="${item.id}"
+            data-component-id="card-interactive-2"
+            data-component-type="card"
+            data-component-variant="interactive"
+            class="complaint-row p-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant hover:bg-light-surface-container-low hover:border-light-outline transition-colors duration-state-change cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+          >
+            <div class="flex flex-col gap-1 min-w-0">
+              <div class="flex items-center gap-gutter-sm flex-wrap">
+                ${item.unread ? '<span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="New activity" class="inline-block w-2 h-2 rounded-full bg-light-primary shrink-0"></span>' : ''}
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums shrink-0">#${item.id}</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface text-balance">${item.subject}</h3>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                ${item.category} · ${state.role === 'staff' ? item.reporter + ' · ' : ''}Updated ${item.updatedAt}
+              </p>
+            </div>
+            <div class="flex items-center gap-gutter-sm shrink-0">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-full ${statusPillClasses(item.status)} font-label text-label-sm">
+                <span data-design-text-token="label-sm">${item.status}</span>
+              </span>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function openDrawer(caseId) {
+        const item = complaints.find(c => c.id === caseId);
+        if (!item) return;
+        item.unread = false;
+        state.activeCaseId = caseId;
+        persist();
+        renderList();
+
+        document.getElementById('drawer-case-id').textContent = `#${item.id}`;
+        const pill = document.getElementById('drawer-status-pill');
+        pill.textContent = item.status;
+        pill.className = `inline-flex items-center px-2.5 py-0.5 rounded-full font-label text-label-sm ${statusPillClasses(item.status)}`;
+
+        document.getElementById('drawer-title').textContent = item.subject;
+        document.getElementById('drawer-category').textContent = item.category;
+        document.getElementById('drawer-team').textContent = item.team;
+        document.getElementById('drawer-reference').textContent = item.reference || 'N/A';
+        document.getElementById('drawer-sla').textContent = item.sla;
+        document.getElementById('drawer-description').textContent = item.description;
+
+        const timelineEl = document.getElementById('drawer-timeline');
+        timelineEl.innerHTML = item.timeline.map(entry => `
+          <li class="relative flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="font-label text-label-sm text-light-on-surface">${entry.author}</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${entry.time}</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">${entry.text}</p>
+          </li>
+        `).join('');
+
+        const actionBtn = document.getElementById('drawer-status-action-btn');
+        const labelSpan = actionBtn.querySelector('span');
+        labelSpan.textContent = item.status === 'Resolved' ? 'Reopen case' : 'Mark resolved';
+
+        document.getElementById('detail-backdrop').classList.remove('hidden');
+      }
+
+      function closeDrawer() {
+        state.activeCaseId = null;
+        document.getElementById('detail-backdrop').classList.add('hidden');
+      }
+
+      // Role Switcher
+      document.querySelectorAll('.role-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.role = btn.id === 'role-staff' ? 'staff' : 'user';
+          document.querySelectorAll('.role-tab').forEach(b => {
+            const active = b === btn;
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+            b.setAttribute('tabindex', active ? '0' : '-1');
+            b.className = active
+              ? 'role-tab inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded-sm bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm border border-light-outline-variant transition-colors duration-state-change'
+              : 'role-tab inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm border border-transparent transition-colors duration-state-change';
+          });
+          document.getElementById('page-heading').textContent = state.role === 'staff' ? 'Staff complaint triage' : 'Track your complaints';
+          document.getElementById('page-subheading').textContent = state.role === 'staff'
+            ? 'Review incoming customer complaints, post resolution updates, and manage escalations.'
+            : 'Follow live resolution progress, review staff updates, or submit a new case.';
+          renderList();
+        });
+      });
+
+      // Status Filter Tabs
+      document.querySelectorAll('.status-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.statusFilter = btn.dataset.statusFilter;
+          document.querySelectorAll('.status-tab').forEach(b => {
+            const active = b === btn;
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+            b.setAttribute('tabindex', active ? '0' : '-1');
+            b.className = active
+              ? 'status-tab inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm border-b-2 border-light-primary text-light-primary font-label text-label-lg transition-colors duration-state-change whitespace-nowrap'
+              : 'status-tab inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change whitespace-nowrap';
+          });
+          renderList();
+        });
+      });
+
+      // Search & Category
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        state.search = e.target.value;
+        renderList();
+      });
+
+      document.getElementById('category-select').addEventListener('change', (e) => {
+        state.category = e.target.value;
+        renderList();
+      });
+
+      document.getElementById('clear-filters-btn').addEventListener('click', () => {
+        state.statusFilter = 'all';
+        state.search = '';
+        state.category = 'all';
+        document.getElementById('search-input').value = '';
+        document.getElementById('category-select').value = 'all';
+        document.querySelector('.status-tab[data-status-filter="all"]').click();
+      });
+
+      // Row click / keyboard
+      document.getElementById('complaint-list').addEventListener('click', (e) => {
+        const row = e.target.closest('.complaint-row');
+        if (row) openDrawer(row.dataset.caseId);
+      });
+      document.getElementById('complaint-list').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          const row = e.target.closest('.complaint-row');
+          if (row) {
+            e.preventDefault();
+            openDrawer(row.dataset.caseId);
+          }
+        }
+      });
+
+      // Drawer events
+      document.getElementById('close-drawer-btn').addEventListener('click', closeDrawer);
+      document.getElementById('detail-backdrop').addEventListener('click', (e) => {
+        if (e.target.id === 'detail-backdrop') closeDrawer();
+      });
+
+      document.getElementById('reply-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('reply-input');
+        const text = input.value.trim();
+        if (!text || !state.activeCaseId) return;
+        const item = complaints.find(c => c.id === state.activeCaseId);
+        if (!item) return;
+
+        const nowLabel = 'Dec 7, 2026 · Just now';
+        item.timeline.push({
+          author: state.role === 'staff' ? 'Support Agent (Staff)' : 'Maya Lin (You)',
+          role: state.role === 'staff' ? 'Staff' : 'Requester',
+          time: nowLabel,
+          text
+        });
+        item.updatedAt = nowLabel;
+        input.value = '';
+        persist();
+        openDrawer(item.id);
+      });
+
+      document.getElementById('drawer-status-action-btn').addEventListener('click', () => {
+        const item = complaints.find(c => c.id === state.activeCaseId);
+        if (!item) return;
+        item.status = item.status === 'Resolved' ? 'In progress' : 'Resolved';
+        item.updatedAt = 'Dec 7, 2026 · Just now';
+        item.timeline.push({
+          author: state.role === 'staff' ? 'Support Agent (Staff)' : 'Maya Lin (You)',
+          role: state.role === 'staff' ? 'Staff' : 'Requester',
+          time: item.updatedAt,
+          text: item.status === 'Resolved' ? 'Marked case as resolved.' : 'Reopened case for follow-up.'
+        });
+        persist();
+        openDrawer(item.id);
+      });
+
+      // New Complaint Modal
+      const modalBackdrop = document.getElementById('new-modal-backdrop');
+      document.getElementById('open-new-modal-btn').addEventListener('click', () => {
+        modalBackdrop.classList.remove('hidden');
+      });
+      function closeModal() {
+        modalBackdrop.classList.add('hidden');
+      }
+      document.getElementById('close-modal-btn').addEventListener('click', closeModal);
+      document.getElementById('cancel-modal-btn').addEventListener('click', closeModal);
+      modalBackdrop.addEventListener('click', (e) => {
+        if (e.target === modalBackdrop) closeModal();
+      });
+
+      document.getElementById('new-complaint-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const subject = document.getElementById('new-subject').value.trim();
+        const category = document.getElementById('new-category').value;
+        const reference = document.getElementById('new-reference').value.trim() || 'REF-NEW';
+        const description = document.getElementById('new-description').value.trim();
+        if (!subject || !description) return;
+
+        const nextNum = 2049 + complaints.length;
+        const newCase = {
+          id: `RD-${nextNum}`,
+          subject,
+          category,
+          status: 'Open',
+          team: 'Customer Care',
+          reference,
+          sla: 'Dec 10, 2026',
+          updatedAt: 'Dec 7, 2026 · Just now',
+          unread: false,
+          reporter: 'Maya Lin',
+          description,
+          timeline: [
+            { author: 'Maya Lin (You)', role: 'Requester', time: 'Dec 7, 2026 · Just now', text: 'Complaint filed via ResolveDesk portal.' }
+          ]
+        };
+
+        complaints.unshift(newCase);
+        persist();
+        e.target.reset();
+        closeModal();
+        renderList();
+      });
+
+      renderList();
+    })();
+  </script>
+
+
+</body></html>
